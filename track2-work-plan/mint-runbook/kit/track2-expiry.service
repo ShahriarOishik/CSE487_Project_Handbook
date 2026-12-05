@@ -1,0 +1,6 @@
+[Unit]
+Description=Check CSE487 lab certificate expiry
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/pki-lab/kit/check-expiry.sh

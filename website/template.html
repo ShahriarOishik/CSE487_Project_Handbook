@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive, offline CSE487 Track 2 PKI project guide for two Linux Mint VMs.">
+<title>CSE487 Lab Guide · Track 2 PKI</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button id="menu" class="icon-button mobile-only" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a href="#home" class="brand">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v5.5c0 4.5-3.1 7.8-8 9.7-4.9-1.9-8-5.2-8-9.7V6l8-3.2Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>CSE487 <span class="brand-tail">Lab Guide</span></span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="search-trigger" id="open-search" aria-label="Search guides" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="5.8" stroke="currentColor" stroke-width="1.7"/><path d="m15.2 15.2 4.1 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search guides</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="icon-button" id="theme" aria-label="Switch to light theme" title="Switch theme">☼</button>
+    </div>
+  </div>
+</header>
+<div class="frame">
+  <aside id="sidebar" class="sidebar">
+    <nav aria-label="Lab navigation">
+      <p class="nav-heading">WORKSPACE</p>
+      <a class="nav-link" href="#home"><span aria-hidden="true" class="nav-mark">◫</span>Overview</a>
+      <a class="nav-link" href="#setup"><span aria-hidden="true" class="nav-mark">◇</span>Setup planner</a>
+      <a class="nav-link" href="#tests"><span aria-hidden="true" class="nav-mark">✓</span>Test tracker</a>
+      <p class="nav-heading">CORE BUILD</p>
+      <div id="core-nav"></div>
+      <p class="nav-heading">ADDITIONAL GUIDES</p>
+      <a class="nav-link" href="#extensions"><span aria-hidden="true" class="nav-mark">＋</span>Extensions X1–X6</a>
+      <a class="nav-link" href="#resources"><span aria-hidden="true" class="nav-mark">↧</span>Resources &amp; kit</a>
+    </nav>
+    <div class="local-note"><span class="dot" aria-hidden="true"></span><div><strong>Offline-ready</strong><br>Progress is stored in this browser.</div></div>
+  </aside>
+  <main id="main-content" tabindex="-1">
+    <section class="view" id="view-home" aria-labelledby="home-heading">
+      <div class="hero">
+        <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> COURSE PROJECT / TRACK 2</p>
+          <h1 id="home-heading">Build your<br><em>PKI lab.</em></h1>
+          <p class="hero-description">A step-by-step lab for two Linux Mint VMs. Build a certificate authority, secure a portal and branch uploads, and verify signed PDF reports.</p>
+          <div class="actions"><a id="start-link" class="button primary" href="#guide/00-decisions">Start the build <span aria-hidden="true">↗</span></a><a class="button secondary" href="#setup">Plan your setup</a></div>
+        </div>
+        <div class="topology" aria-label="Offline root signs the issuing CA. The server and client communicate on the isolated lab network." role="img">
+          <div class="topology-label">LAB TOPOLOGY <span>01 / 02</span></div>
+          <div class="topology-root"><span class="topology-symbol">◇</span><div><strong>Offline root</strong><small>Encrypted detachable disk</small></div></div>
+          <div class="topology-connector"><span>signs issuing CA</span></div>
+          <div class="topology-machines"><div><span class="topology-symbol">▣</span><strong>Server VM</strong><small>CA · portal · uploads</small></div><span class="topology-exchange" aria-hidden="true">⇄</span><div><span class="topology-symbol">▣</span><strong>Client VM</strong><small>Branch · browser · PDF</small></div></div>
+          <div class="topology-footer"><span class="dot"></span> ISOLATED LAB NETWORK</div>
+        </div>
+      </div>
+      <section class="progress-card" aria-labelledby="progress-title">
+        <div><p class="eyebrow">YOUR BUILD</p><h2 id="progress-title">Core progress</h2></div>
+        <div class="progress-meter"><label id="progress-summary" for="core-progress">0 of 8 stages verified</label><progress id="core-progress" value="0" max="8">0 of 8</progress></div>
+        <a class="inline-link" href="#tests">Open test tracker <span aria-hidden="true">→</span></a>
+      </section>
+      <div class="section-header"><div><p class="eyebrow">THE CORE BUILD</p><h2>Project roadmap</h2></div><p>Follow the stages in order and verify each checkpoint.</p></div>
+      <div id="roadmap" class="roadmap"></div>
+      <div class="home-footer"><p>New to the lab? Start with the proposal and isolation guides. Get the official Mini Project Brief and Rubric for submission rules.</p><a class="inline-link" href="#resources">Download the starter kit <span aria-hidden="true">→</span></a></div>
+    </section>
+    <section class="view" id="view-setup" hidden aria-labelledby="setup-heading">
+      <p class="eyebrow">BEFORE YOU BUILD</p><h1 id="setup-heading">Setup planner</h1>
+      <p class="page-intro">Choose your VM software and group size. The planner points you to the relevant instructions; the runbook commands stay aligned with the reference layout.</p>
+      <form id="setup-form" class="panel setup-form">
+        <label>Hypervisor<select id="hypervisor"><option value="virtualbox">VirtualBox</option><option value="vmware">VMware</option><option value="kvm">KVM / virt-manager</option></select></label>
+        <label>Linux Mint release<select id="mint"><option value="22">Mint 22.x (reference)</option><option value="21">Mint 21.x</option><option value="other">Other release</option></select></label>
+        <label>Group size<select id="group-size"><option value="3">3 students</option><option value="4">4 students</option><option value="5">5 students</option></select></label>
+      </form>
+      <div id="setup-result" class="panel" aria-live="polite"></div>
+      <details class="panel setup-details"><summary>Starting without installed VMs?</summary><ol>
+        <li>Download the Linux Mint 22.x Xfce ISO from the <a href="https://linuxmint.com/download.php">official Linux Mint site</a> and verify it using Mint’s published instructions.</li>
+        <li>Create two Linux (64-bit) VMs called <code>pki-server</code> and <code>pki-client</code>. Around 2 GB RAM each is a starting point if the host can spare it; allow disk space for the installation, packages, and snapshots.</li>
+        <li>Attach the ISO to each VM’s virtual optical drive, boot it, and launch <strong>Install Linux Mint</strong>. Install onto each guest’s own virtual system disk. Create a regular guest account, eject the ISO, and confirm both VMs boot into Xfce.</li>
+        <li>Keep temporary NAT only as needed to prepare packages. Follow <a href="#guide/01-mint-network">Stage 01</a> before generating any lab keys.</li>
+      </ol></details>
+      <div class="section-header"><div><p class="eyebrow">DEFAULT ADDRESSES</p><h2>Reference network</h2></div></div>
+      <div class="address-grid"><div class="panel"><span class="role role-server">Server VM</span><h3>pki-server</h3><code>192.168.56.10/24</code></div><div class="panel"><span class="role role-client">Client VM</span><h3>pki-client</h3><code>192.168.56.20/24</code></div></div>
+      <p class="muted">Leave the default gateway and DNS empty on the isolated adapter. Stage 01 explains when to install packages and how to switch both guests off NAT.</p>
+    </section>
+    <section class="view" id="view-extensions" hidden aria-labelledby="extensions-heading">
+      <p class="eyebrow">OPTIONAL / EXCELLENT BAND</p><h1 id="extensions-heading">Extension picker</h1>
+      <p class="page-intro" id="extension-summary" aria-live="polite"></p>
+      <div class="actions"><a class="button secondary" href="#setup">Change group size</a><a class="button secondary" href="#guide/08-extensions">Read extension overview</a></div>
+      <div id="extension-cards" class="roadmap extension-grid"></div>
+    </section>
+    <section class="view" id="view-resources" hidden aria-labelledby="resources-heading">
+      <p class="eyebrow">LAB MATERIALS</p><h1 id="resources-heading">Resources &amp; kit</h1>
+      <p class="page-intro">Download the scripts and configurations before isolating your VMs. Extract the ZIP, then copy the resulting <code>kit</code> folder to <code>~/pki-lab/</code> in both guests.</p>
+      <div class="panel download-panel"><div><h2>Lab starter kit</h2><p>Includes the core CA, Nginx, upload, PDF, and extension templates.</p></div><button class="button primary" type="button" id="download-kit">Download kit ZIP <span aria-hidden="true">↓</span></button></div>
+      <div class="resource-links">
+        <a href="#guide/runbook">Mint runbook index <span>→</span></a><a href="#guide/work-plan">Original work plan &amp; milestones <span>→</span></a>
+        <a href="#guide/ca-policy-template">CA policy template <span>→</span></a><a href="#guide/ca-policy-check">CA policy verification <span>→</span></a>
+        <a href="#guide/doctor-verification-guide">Doctor verification guide <span>→</span></a><a href="#guide/plan-08-tests-demo-submission">Original test and submission matrix <span>→</span></a>
+      </div>
+      <div class="panel"><h2>Take the guide offline</h2><p>Copy <code>website/index.html</code> to another device and open it in a browser. The guides, interactive tools and ZIP are embedded. Browser progress is local to this copy and browser profile. Plan for package downloads while Stage 01 still has package access.</p><button type="button" id="reset-progress" class="button secondary">Reset checklist progress</button></div>
+    </section>
+    <section class="view" id="view-tests" hidden aria-labelledby="tests-heading">
+      <p class="eyebrow">EVIDENCE WORKSPACE</p><h1 id="tests-heading">Test tracker</h1>
+      <p class="page-intro">Record which tests you observed in your Mint lab. Use the full A7 sheet for actual results, logs, and evidence IDs.</p>
+      <div class="panel tracker-head"><p id="test-summary" aria-live="polite"></p><label>Show <select id="test-filter"><option value="all">All cases</option><option value="pending">Not run</option><option value="pass">Passed</option><option value="fail">Needs rerun</option></select></label><button class="button secondary" type="button" id="export-tests">Export tracker CSV</button></div>
+      <div id="test-cases" class="test-cases"></div>
+    </section>
+    <section class="view" id="view-guide" hidden aria-labelledby="guide-heading">
+      <div class="guide-layout">
+        <div class="reading-column">
+          <p class="eyebrow" id="guide-kicker"></p><h1 id="guide-heading"></h1>
+          <div class="guide-toolbar" id="guide-toolbar"><p>Follow the machine labels in each section and run one command at a time.</p><button type="button" id="complete-guide" class="button secondary" aria-pressed="false">Mark checkpoint complete</button></div>
+          <nav class="quick-jump" id="quick-jump" aria-label="Jump by machine"></nav>
+          <div id="guides">@@GUIDES@@</div>
+          <nav class="guide-pagination" id="guide-pagination" aria-label="Adjacent stages"></nav>
+        </div>
+        <aside class="outline-wrap"><nav id="outline" aria-label="On this page"></nav></aside>
+      </div>
+    </section>
+    <noscript><p>This interactive guide requires JavaScript. The source instructions are in <code>track2-work-plan/mint-runbook</code>.</p></noscript>
+  </main>
+</div>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dialog-title"><h2 id="search-title">Search the runbook</h2><button class="icon-button" id="close-search" type="button" aria-label="Close search">×</button></div>
+  <label class="sr-only" for="search-input">Search by command, concept, or test ID</label>
+  <input type="search" id="search-input" placeholder="Try “CRL”, “Podman”, or “TC-07”…" autocomplete="off">
+  <div id="search-results" class="search-results" aria-live="polite"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<script type="application/json" id="site-data">@@DATA@@</script>
+<script type="text/plain" id="kit-data">@@KIT@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

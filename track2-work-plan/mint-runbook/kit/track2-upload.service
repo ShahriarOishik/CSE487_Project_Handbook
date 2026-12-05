@@ -1,0 +1,22 @@
+[Unit]
+Description=CSE487 synthetic branch submission ledger
+
+[Service]
+Type=simple
+User=pki-upload
+Group=www-data
+RuntimeDirectory=track2-upload
+RuntimeDirectoryMode=0750
+StateDirectory=track2-upload
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/track2/upload-app.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

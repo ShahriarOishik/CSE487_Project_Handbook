@@ -1,0 +1,25 @@
+[ ca ]
+default_ca = issuer
+[ issuer ]
+dir = /state
+database = $dir/index.txt
+new_certs_dir = $dir/newcerts
+serial = $dir/serial
+crlnumber = $dir/crlnumber
+certificate = $dir/issuing.pem
+private_key = $dir/issuing.key
+default_md = sha256
+default_days = 90
+default_crl_hours = 4
+policy = common_name
+copy_extensions = none
+unique_subject = no
+crl_extensions = crl_ext
+[ common_name ]
+commonName = supplied
+[ req ]
+distinguished_name = req_dn
+[ req_dn ]
+commonName = Common Name
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always

@@ -1,0 +1,17 @@
+# Local build and deployment state
+/.website-venv/
+/.venv/
+/.vercel/
+/dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+
+# Course handout and local lab artifacts
+/*.docx
+pki-lab/
+*.key
+*.pem
+*.p12
+*.pfx
