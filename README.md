@@ -10,7 +10,9 @@ Open [`website/index.html`](website/index.html) in a browser. The HTML is self-c
 
 1. In Vercel, choose **Add New → Project**, then import `ShahriarOishik/CSE487_Project_Handbook` from GitHub.
 2. Leave the **Root Directory** at the repository root and select **Other** if Vercel asks for a framework preset.
-3. Click **Deploy**. The included [`vercel.json`](vercel.json) publishes the generated handbook at `/`. No environment variables are required.
+3. Click **Deploy**. The included [`vercel.json`](vercel.json) publishes the checked-in `website/index.html` at `/`, with no install command, build command, or environment variables.
+
+If you entered the old `mkdir -p dist && cp website/index.html dist/index.html` command in the dashboard, clear the build override, remove the `dist` output override, and make sure **Root Directory** is the repository root. Deploy the latest `main` commit so Vercel uses the updated configuration.
 
 ## Maintain the handbook
 
